@@ -28,6 +28,10 @@ app.use('/api/tasks', taskRoutes);
 app.use('/api/notes', noteRoutes);
 app.use('/api/chat', chatRoutes);
 
+app.get('/', (req, res) => {
+  res.status(200).json({ status: 'ok', message: 'Learnify AI Backend API is online' });
+});
+
 app.get('/api/health', (req, res) => {
   res.status(200).json({ status: 'ok', message: 'Server is running' });
 });
