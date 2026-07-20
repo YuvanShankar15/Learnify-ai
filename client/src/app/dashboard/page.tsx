@@ -276,22 +276,22 @@ export default function DashboardPage() {
       
       {/* Header Widget */}
       <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 p-6 glass-card rounded-2xl relative overflow-hidden">
-        <div className="absolute top-0 right-0 w-64 h-64 bg-orange-500/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-64 h-64 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none" />
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs font-bold text-orange-500 uppercase tracking-widest">
+            <span className="text-xs font-bold text-indigo-400 uppercase tracking-widest">
               {dashboardData?.profile?.university || dashboardData?.profile?.school || 'Presidency University'}
             </span>
-            <span className="text-zinc-600">•</span>
-            <span className="text-xs font-semibold text-zinc-400">
+            <span className="text-slate-600">•</span>
+            <span className="text-xs font-semibold text-slate-400">
               {studentBranch} (Semester {dashboardData?.profile?.semester || 4})
             </span>
           </div>
           <h1 className="text-3xl font-extrabold text-white">
             Welcome Back, {dashboardData?.profile?.firstName || user?.email?.split('@')[0] || 'Scholar'}! 👋
           </h1>
-          <p className="text-zinc-400 text-sm mt-1">
-            Goal: <span className="text-orange-400 font-semibold">{dashboardData?.profile?.careerGoals?.[0] || 'Academic Excellence & Placements'}</span> • <span className="text-zinc-300">{new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}</span>
+          <p className="text-slate-400 text-sm mt-1">
+            Goal: <span className="text-indigo-300 font-semibold">{dashboardData?.profile?.careerGoals?.[0] || 'Academic Excellence & Placements'}</span> • <span className="text-slate-300">{new Date().toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric' })}</span>
           </p>
         </div>
 
@@ -300,15 +300,15 @@ export default function DashboardPage() {
           <div 
             onClick={handleIncrementStreak}
             title="Click to add streak day!"
-            className="flex items-center gap-2 bg-orange-500/10 border border-orange-500/20 rounded-full px-4 py-2 hover:bg-orange-500/25 transition-all cursor-pointer group"
+            className="flex items-center gap-2 bg-amber-500/10 border border-amber-500/25 rounded-full px-4 py-2 hover:bg-amber-500/20 transition-all cursor-pointer group"
           >
-            <Flame className="h-5 w-5 text-orange-500 fill-orange-500 group-hover:scale-110 transition-transform" />
-            <span className="text-sm font-bold text-orange-400">{streak} Day Streak</span>
+            <Flame className="h-5 w-5 text-amber-400 fill-amber-400 group-hover:scale-110 transition-transform" />
+            <span className="text-sm font-bold text-amber-400">{streak} Day Streak</span>
           </div>
 
           <button 
             onClick={() => setShowNextFeaturesModal(true)}
-            className="px-3.5 py-2 glass-card border border-orange-500/20 hover:border-orange-500/40 text-orange-400 rounded-full text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
+            className="px-3.5 py-2 glass-card border border-indigo-500/30 hover:border-indigo-500/50 text-indigo-300 rounded-full text-xs font-bold flex items-center gap-1.5 transition-all cursor-pointer"
           >
             <Rocket className="h-4 w-4" /> Next Features Roadmap
           </button>

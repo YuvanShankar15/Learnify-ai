@@ -1,15 +1,15 @@
 @import "tailwindcss";
 
 :root {
-  --background: #09090b;
-  --foreground: #fafafa;
+  --background: #0b0f19;
+  --foreground: #f8fafc;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --color-primary: #f97316;
-  --color-primary-hover: #ea580c;
+  --color-primary: #6366f1;
+  --color-primary-hover: #4f46e5;
 }
 
 body {
@@ -20,31 +20,33 @@ body {
   letter-spacing: -0.01em;
 }
 
+/* Professional Academic Study Theme Glass Cards */
 @utility glass-card {
-  background: rgba(18, 18, 22, 0.65);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(255, 255, 255, 0.04);
+  background: rgba(15, 23, 42, 0.72);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
 }
 
-@utility glass-card-orange {
-  background: rgba(249, 115, 22, 0.04);
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  border: 1px solid rgba(249, 115, 22, 0.12);
+@utility glass-card-indigo {
+  background: rgba(99, 102, 241, 0.05);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(99, 102, 241, 0.18);
 }
 
 @utility glass-card-hover {
   transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
   &:hover {
-    background: rgba(255, 255, 255, 0.03);
-    border-color: rgba(249, 115, 22, 0.2);
-    box-shadow: 0 16px 48px -12px rgba(249, 115, 22, 0.08);
+    background: rgba(30, 41, 59, 0.8);
+    border-color: rgba(99, 102, 241, 0.35);
+    box-shadow: 0 16px 48px -12px rgba(99, 102, 241, 0.2);
     transform: translateY(-2px);
   }
 }
 
-/* Custom scrollbar */
+/* Professional Scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
@@ -53,15 +55,15 @@ body {
   background: transparent;
 }
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.08);
+  background: rgba(255, 255, 255, 0.1);
   border-radius: 9999px;
 }
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(249, 115, 22, 0.3);
+  background: rgba(99, 102, 241, 0.4);
 }
 
-/* Formal input focus styles */
+/* Formal Input Focus Styles */
 input:focus, select:focus, textarea:focus {
   outline: none;
-  box-shadow: 0 0 0 2px rgba(249, 115, 22, 0.2);
+  box-shadow: 0 0 0 2px rgba(99, 102, 241, 0.3);
 }

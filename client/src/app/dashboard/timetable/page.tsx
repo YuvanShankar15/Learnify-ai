@@ -200,22 +200,22 @@ export default function TimetablePage() {
 
       {/* Initial Empty State (Upload / Design) */}
       {!timetable && (
-        <div className="glass-card border border-dashed border-zinc-800 rounded-3xl p-12 text-center bg-zinc-900/40 relative overflow-hidden">
-          <div className="w-16 h-16 rounded-2xl bg-orange-500/10 border border-orange-500/20 flex items-center justify-center mx-auto mb-6 text-orange-400 shadow-xl">
+        <div className="glass-card border border-dashed border-slate-800 rounded-3xl p-12 text-center bg-slate-900/40 relative overflow-hidden">
+          <div className="w-16 h-16 rounded-2xl bg-indigo-500/10 border border-indigo-500/20 flex items-center justify-center mx-auto mb-6 text-indigo-400 shadow-xl">
             <Upload className="h-8 w-8" />
           </div>
           <h3 className="text-2xl font-extrabold text-white mb-2">Upload or Design your Engineering Timetable</h3>
-          <p className="text-zinc-400 max-w-lg mx-auto mb-8 text-sm leading-relaxed">
-            Upload an image, PDF, or type your course codes (e.g. <span className="text-orange-400 font-semibold">CS301, EC204, MA102</span>). Gemini AI Vision will analyze free slots and build your study schedule.
+          <p className="text-slate-400 max-w-lg mx-auto mb-8 text-sm leading-relaxed">
+            Upload an image, PDF, or type your course codes (e.g. <span className="text-indigo-400 font-semibold">CS301, EC204, MA102</span>). AI Vision & OCR will analyze free slots and build your study schedule.
           </p>
 
           <div className="max-w-xl mx-auto space-y-6 text-left">
             <div>
-              <label className="block text-xs font-bold text-zinc-400 uppercase tracking-wider mb-2">Upload Image or PDF</label>
+              <label className="block text-xs font-bold text-slate-400 uppercase tracking-wider mb-2">Upload Image or PDF</label>
               <input
                 type="file"
                 onChange={handleFileChange}
-                className="block w-full text-sm text-zinc-400 file:mr-4 file:py-2.5 file:px-5 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-orange-500 file:text-white hover:file:bg-orange-600 transition-all cursor-pointer"
+                className="block w-full text-sm text-slate-400 file:mr-4 file:py-2.5 file:px-5 file:rounded-xl file:border-0 file:text-xs file:font-extrabold file:bg-indigo-600 file:text-white hover:file:bg-indigo-500 transition-all cursor-pointer shadow-lg shadow-indigo-500/20"
               />
             </div>
 
