@@ -17,10 +17,7 @@ const navItems = [
   { name: 'AI Flashcards', href: '/dashboard/flashcards', icon: Layers },
   { name: 'Exam Prep Plan', href: '/dashboard/exam-prep', icon: Target },
   { name: 'GPA Calculator', href: '/dashboard/gpa', icon: GraduationCap },
-  { name: 'PDF Analyzer', href: '/dashboard/pdf-analyzer', icon: BookOpen },
   { name: 'Code Workbench', href: '/dashboard/code-workbench', icon: Code },
-  { name: 'Academic Calendar', href: '/dashboard/calendar', icon: Calendar },
-  { name: 'Voice Notes', href: '/dashboard/voice-notes', icon: Mic },
   { name: 'Achievements', href: '/dashboard/achievements', icon: Trophy }
 ];
 

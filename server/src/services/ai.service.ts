@@ -28,7 +28,7 @@ function getNextGroqKey(overrideKey?: string): string {
 // Helper to execute Groq API requests with automatic key failover
 async function callGroqAPI(
   messages: any[],
-  model: string = 'llama-3.3-70b-versatile',
+  model: string = 'llama-3.1-70b-versatile',
   overrideKey?: string
 ): Promise<string> {
   const attempts = Math.max(1, groqKeyPool.length);
@@ -197,7 +197,7 @@ RESPOND STRICTLY WITH RAW VALID JSON matching this exact structure:
     const responseText = await callGroqAPI([
       { role: 'system', content: 'You are a universal JSON parser that converts timetable OCR text into exact structured JSON without markdown.' },
       { role: 'user', content: prompt }
-    ], 'llama-3.3-70b-versatile', overrideKey);
+    ], 'llama-3.1-70b-versatile', overrideKey);
 
     return extractJSON(responseText);
   } catch (err: any) {
@@ -231,7 +231,7 @@ Personalize all explanations, step-by-step engineering proofs, code snippets, an
   ];
 
   try {
-    return await callGroqAPI(messages, 'llama-3.3-70b-versatile');
+    return await callGroqAPI(messages, 'llama-3.1-70b-versatile');
   } catch (err: any) {
     console.error("Groq Chat Error:", err.message);
     return `Hello ${profile?.firstName || 'Scholar'}! I am your AI Study Mentor. I know you are studying ${profile?.branch || profile?.course || 'Engineering'}. How can I assist you with your studies today?`;
@@ -314,7 +314,7 @@ Respond ONLY with raw JSON. No markdown code blocks.`;
     const responseText = await callGroqAPI([
       { role: 'system', content: 'You respond strictly in raw valid JSON format.' },
       { role: 'user', content: prompt }
-    ], 'llama-3.3-70b-versatile');
+    ], 'llama-3.1-70b-versatile');
 
     return extractJSON(responseText);
   } catch (err: any) {
@@ -377,5 +377,136 @@ Respond ONLY with raw JSON. No markdown code blocks.`;
         explanation: "QuickSort exhibits O(n²) worst-case performance when the pivot selected is consistently the smallest or largest element."
       }
     };
+  }
+};
+
+export const explainCodeWithAI = async (
+  language: string,
+  code: string
+): Promise<any> => {
+  const prompt = `You are an expert ${language} programmer and algorithm analyzer.
+Analyze the following code snippet:
+\`\`\`${language}
+${code}
+\`\`\`
+
+Explain the code and provide a dry-run trace.
+Respond ONLY with raw JSON matching this schema:
+{
+  "overview": "string (1-2 sentences explaining what the code does)",
+  "timeComplexity": "string (e.g. O(N) or O(N^2))",
+  "spaceComplexity": "string",
+  "dryRunTrace": [
+    { "step": 1, "state": "string (what is happening at this step)" }
+  ]
+}`;
+
+  try {
+    const responseText = await callGroqAPI([
+      { role: 'system', content: 'You respond strictly in raw valid JSON format without markdown code blocks.' },
+      { role: 'user', content: prompt }
+    ], 'llama-3.1-70b-versatile');
+
+    return extractJSON(responseText);
+  } catch (err: any) {
+    console.error("Groq Code Explain AI Error:", err.message);
+    throw err;
+  }
+};
+
+export const analyzeDocumentWithAI = async (
+  documentText: string
+): Promise<any> => {
+  const prompt = `You are an expert AI academic summarizer. 
+Read the following document text and extract the most important information for a student to study.
+The document text is:
+"""
+${documentText.substring(0, 15000)}
+"""
+
+Respond ONLY with raw JSON matching this schema:
+{
+  "summary": ["string (key point 1)", "string (key point 2)", "string (key point 3)", "string (key point 4)"],
+  "formulas": ["string (key formula or definition 1)", "string (key formula or definition 2)"],
+  "examKeywords": ["string (keyword 1)", "string (keyword 2)", "string (keyword 3)"]
+}`;
+
+  try {
+    const responseText = await callGroqAPI([
+      { role: 'system', content: 'You respond strictly in raw valid JSON format without markdown code blocks.' },
+      { role: 'user', content: prompt }
+    ], 'llama-3.1-70b-versatile');
+
+    return extractJSON(responseText);
+  } catch (err: any) {
+    console.error("Groq Document Analyzer Error:", err.message);
+    throw err;
+  }
+};
+
+export const answerDocumentQuestionWithAI = async (
+  documentText: string,
+  question: string
+): Promise<string> => {
+  const prompt = `You are an AI teaching assistant. Use the following document text as context to answer the student's question.
+If the answer is not in the text, use your general knowledge but mention that it is not explicitly stated in the document.
+
+Context Document:
+"""
+${documentText.substring(0, 15000)}
+"""
+
+Student Question: ${question}
+
+Provide a clear, concise, and academic answer.`;
+
+  try {
+    const responseText = await callGroqAPI([
+      { role: 'system', content: 'You are a helpful AI tutor.' },
+      { role: 'user', content: prompt }
+    ], 'llama-3.1-70b-versatile');
+
+    return responseText;
+  } catch (err: any) {
+    console.error("Groq Document QA Error:", err.message);
+    throw err;
+  }
+};
+
+export const generateExamPlanWithAI = async (
+  examName: string,
+  examDaysLeft: string,
+  selectedSubjects: string
+): Promise<any> => {
+  const prompt = `You are an expert academic planner. Create a targeted ${examDaysLeft}-day exam revision schedule for a student.
+Exam Title: ${examName}
+Subjects to cover: ${selectedSubjects}
+Days Remaining: ${examDaysLeft}
+
+Generate a JSON object with a single key "revisionPlan" which contains an array of objects for the schedule. Distribute the subjects evenly across the days. Group days if needed (e.g., "Day 1-2").
+Each object in the array MUST have the exact following string fields:
+- "day": e.g., "Day 1", "Day 2-3"
+- "subject": the subject being studied
+- "focus": the main topics or chapter focus
+- "activity": a concrete actionable study task (e.g., "Solve 10 numericals", "Review chapter notes")
+
+Return ONLY valid JSON. Do not return markdown code blocks, do not return any other text.
+Example structure:
+{
+  "revisionPlan": [
+    { "day": "Day 1-2", "subject": "Math", "focus": "Calculus", "activity": "Solve 20 derivatives" }
+  ]
+}`;
+
+  try {
+    const responseText = await callGroqAPI([
+      { role: 'system', content: 'You are an academic planner AI that ONLY outputs raw valid JSON.' },
+      { role: 'user', content: prompt }
+    ], 'llama-3.1-70b-versatile');
+
+    return extractJSON(responseText);
+  } catch (err: any) {
+    console.error("Groq Exam Plan Error:", err.message);
+    throw err;
   }
 };
