@@ -31,11 +31,11 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     setMounted(true);
   }, []);
 
-  useEffect(() => {
-    if (mounted && !isAuthenticated) {
-      router.push('/login');
-    }
-  }, [mounted, isAuthenticated, router]);
+  // useEffect(() => {
+  //   if (mounted && !isAuthenticated) {
+  //     router.push('/');
+  //   }
+  // }, [mounted, isAuthenticated, router]);
 
   if (!mounted) {
     return (
@@ -48,7 +48,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
     );
   }
 
-  if (!isAuthenticated) return null;
+  // if (!isAuthenticated) return null;
 
   return (
     <div className="min-h-screen bg-[#0B0F19] flex text-slate-100 font-sans">
@@ -93,7 +93,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
         <button 
           onClick={() => {
             logout();
-            router.push('/login');
+            router.push('/');
           }}
           className="flex items-center gap-3 px-3.5 py-2.5 text-slate-400 hover:text-rose-400 hover:bg-rose-500/10 rounded-xl transition-all font-semibold text-sm cursor-pointer mt-4 border-t border-slate-800/80 pt-4"
         >

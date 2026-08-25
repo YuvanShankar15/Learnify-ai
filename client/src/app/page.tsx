@@ -22,11 +22,8 @@ export default function Home() {
           </span>
         </div>
         <div className="flex gap-4">
-          <Link href="/login" className="px-4 py-2 text-sm font-medium text-zinc-300 hover:text-white transition-colors">
-            Log In
-          </Link>
-          <Link href="/register" className="bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded-lg text-sm font-medium transition-all shadow-lg shadow-indigo-900/20">
-            Sign Up
+          <Link href="/dashboard" className="bg-indigo-600 hover:bg-indigo-700 px-4 py-2 rounded-lg text-sm font-medium transition-all shadow-lg shadow-indigo-900/20">
+            Dashboard
           </Link>
         </div>
       </header>
@@ -52,8 +49,8 @@ export default function Home() {
           </p>
 
           <div className="flex justify-center gap-4 pt-4">
-            <Link href="/register" className="group bg-indigo-600 hover:bg-indigo-700 px-6 py-3 rounded-lg font-medium transition-all flex items-center gap-2 shadow-lg shadow-indigo-900/20">
-              Start Studying Free
+            <Link href="/dashboard" className="group bg-indigo-600 hover:bg-indigo-700 px-6 py-3 rounded-lg font-medium transition-all flex items-center gap-2 shadow-lg shadow-indigo-900/20">
+              Go to Dashboard
               <ArrowRight className="h-4 w-4 group-hover:translate-x-1 transition-transform" />
             </Link>
           </div>
